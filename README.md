@@ -151,39 +151,10 @@ In Gazebo:
 * Franka arm at origin
 * Green rectangular goal box
 * Cluster of green spheres (balls)
-* Wrist camera mounted on end effector (if SDF updated)
 
 ---
 
-# 8. View Wrist Camera
-
-List topics:
-
-```bash
-ros2 topic list | grep wrist
-```
-
-Expected:
-
-```
-/franka/wrist_camera/image_raw
-```
-
-Open viewer:
-
-```bash
-ros2 run rqt_image_view rqt_image_view
-```
-
-Select:
-
-```
-/franka/wrist_camera/image_raw
-```
-
----
-
-# 9. Run Action Space Commands
+# 8. Run Action Space Commands
 
 Open a new terminal and source workspace:
 
