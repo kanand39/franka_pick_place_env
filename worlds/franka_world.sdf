@@ -1,0 +1,100 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="franka_pick_place_world">
+
+    <!-- Ground + sun -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Franka arm model (you must have this in Gazebo model path) -->
+    <include>
+      <uri>model://franka_panda</uri>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Green goal box (known goal location) -->
+    <model name="green_box_goal">
+      <pose>0.7 0.0 0.4 0 0 0</pose> <!-- adjust to match your table -->
+      <static>true</static>
+      <link name="box_link">
+        <inertial>
+          <mass>1.0</mass>
+          <inertia>
+            <ixx>0.01</ixx><iyy>0.01</iyy><izz>0.01</izz>
+            <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="box_collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="box_visual">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Green balls at a different location (objects to collect) -->
+    <model name="green_ball_1">
+      <pose>0.5 0.35 0.45 0 0 0</pose>
+      <link name="ball_link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz>
+            <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="ball_collision">
+          <geometry>
+            <sphere>
+              <radius>0.025</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="ball_visual">
+          <geometry>
+            <sphere>
+              <radius>0.025</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="green_ball_2">
+      <pose>0.55 0.3 0.45 0 0 0</pose>
+      <include>
+        <uri>model://unit_sphere_25cm</uri>
+      </include>
+    </model>
+
+    <model name="green_ball_3">
+      <pose>0.45 0.3 0.45 0 0 0</pose>
+      <include>
+        <uri>model://unit_sphere_25cm</uri>
+      </include>
+    </model>
+
+  </world>
+</sdf>

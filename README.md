@@ -1,2 +1,280 @@
-# franka_pick_place_env
-A repository with a Franka arm environment for research
+# Franka Pick & Place Environment (ROS2 + Gazebo)
+
+This repository provides a ROS2 + Gazebo simulation environment for a 6-DOF Franka arm performing a pick-and-place task.
+
+The environment exposes a **discrete action space** and satisfies the following constraints:
+
+## Action Space
+
+* `MoveTo`   → `/move_to_goal`
+* `Detect`   → `/detect`
+* `Align`    → `/align`
+* `PickUp`   → `/pick_up`
+* `Drop`     → `/drop`
+
+## Environment Constraints
+
+* The goal (green box) position is always known.
+* The object (green ball) position is initially unknown.
+* The object must be detected before alignment or pickup.
+* A wrist-mounted camera is attached to the robot.
+* The action space is exposed via ROS2 services.
+
+---
+
+# System Requirements
+
+* Ubuntu 22.04
+* ROS2 Humble
+* Gazebo Classic
+* Python 3.10+
+
+---
+
+# 1. Install ROS2 Humble
+
+Follow official instructions:
+
+[https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
+
+After installation:
+
+```bash
+source /opt/ros/humble/setup.bash
+```
+
+Add to `.bashrc`:
+
+```bash
+echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+```
+
+---
+
+# 2. Install Gazebo ROS Packages
+
+```bash
+sudo apt install ros-humble-gazebo-ros-pkgs
+```
+
+Optional (for viewing camera images):
+
+```bash
+sudo apt install ros-humble-rqt-image-view
+```
+
+---
+
+# 3. Ensure Franka Panda Model Exists
+
+This repo uses:
+
+```
+model://franka_panda
+```
+
+Check:
+
+```bash
+ls ~/.gazebo/models | grep franka
+```
+
+If not found:
+
+```bash
+sudo apt install ros-humble-franka-gazebo
+```
+
+You should have:
+
+```
+~/.gazebo/models/franka_panda/
+    model.sdf
+    model.config
+```
+
+---
+
+# 4. Create ROS2 Workspace
+
+```bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+```
+
+Clone this repository:
+
+```bash
+git clone <YOUR_REPO_URL> franka_pick_place_env
+```
+
+---
+
+# 5. Build the Package
+
+```bash
+cd ~/ros2_ws
+colcon build --packages-select franka_pick_place_env
+source install/setup.bash
+```
+
+Add to `.bashrc`:
+
+```bash
+echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
+```
+
+---
+
+# 6. Launch the Environment
+
+```bash
+ros2 launch franka_pick_place_env franka_env.launch.py
+```
+
+This will:
+
+* Launch Gazebo
+* Spawn:
+
+  * Franka robot
+  * Green goal box
+  * Green balls
+* Start the high-level controller node
+
+---
+
+# 7. What You Should See
+
+In Gazebo:
+
+* Franka arm at origin
+* Green rectangular goal box
+* Cluster of green spheres (balls)
+* Wrist camera mounted on end effector (if SDF updated)
+
+---
+
+# 8. View Wrist Camera
+
+List topics:
+
+```bash
+ros2 topic list | grep wrist
+```
+
+Expected:
+
+```
+/franka/wrist_camera/image_raw
+```
+
+Open viewer:
+
+```bash
+ros2 run rqt_image_view rqt_image_view
+```
+
+Select:
+
+```
+/franka/wrist_camera/image_raw
+```
+
+---
+
+# 9. Run Action Space Commands
+
+Open a new terminal and source workspace:
+
+```bash
+source ~/ros2_ws/install/setup.bash
+```
+
+## Detect
+
+```bash
+ros2 service call /detect std_srvs/srv/Trigger {}
+```
+
+## Align
+
+```bash
+ros2 service call /align std_srvs/srv/Trigger {}
+```
+
+## Pick Up
+
+```bash
+ros2 service call /pick_up std_srvs/srv/Trigger {}
+```
+
+## Move To Goal
+
+```bash
+ros2 service call /move_to_goal std_srvs/srv/Trigger {}
+```
+
+## Drop
+
+```bash
+ros2 service call /drop std_srvs/srv/Trigger {}
+```
+
+---
+
+# Expected Console Output Example
+
+```
+Detect: scanning with wrist camera for green ball.
+Detect: ball pose now known to env at (0.500, 0.300, 0.450).
+Align: aligning EE over ball.
+PickUp: moving down and grasping ball.
+MoveTo: moving to known goal pose.
+Drop: releasing ball.
+```
+
+---
+
+# Action Logic
+
+* Before `Detect`, the environment does not know ball position.
+* `Align` and `PickUp` fail unless `Detect` is called first.
+* Goal pose is always known internally.
+* Wrist camera publishes image data for perception or RL.
+
+---
+
+# RL Integration
+
+An RL agent can:
+
+* Treat each ROS2 service as a discrete action.
+* Subscribe to wrist camera images for observations.
+* Replace stub logic with motion control or learned policies.
+
+---
+
+# Common Issues
+
+## Gazebo does not open
+
+Ensure:
+
+```bash
+source /opt/ros/humble/setup.bash
+```
+
+## Services not visible
+
+```bash
+ros2 service list
+```
+
+If missing, re-source workspace.
+
+## Camera topic missing
+
+Ensure wrist camera sensor is added to `franka_panda` model SDF.
+
+---

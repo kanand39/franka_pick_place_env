@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>franka_pick_place_env</name>
+  <version>0.0.1</version>
+  <description>Franka pick-and-place environment with green box and balls.</description>
+
+  <maintainer email="kanand39@gatech.edu">Keshav Anand</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>std_srvs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>gazebo_ros</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+  </export>
+</package>
