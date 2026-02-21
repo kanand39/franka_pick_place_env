@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<robot name="panda_with_wrist_camera"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    Requires:
+      sudo apt install ros-humble-franka-description
+    and that it provides robots/panda_arm_hand.urdf.xacro with a macro
+    called panda_arm_hand. If the macro name differs, adjust below.
+  -->
+
+  <!-- Include official Franka description -->
+  <xacro:include
+    filename="$(find-pkg-share franka_description)/robots/panda_arm_hand.urdf.xacro" />
+
+  <!-- Instantiate the Panda arm + hand -->
+  <xacro:panda_arm_hand
+    base_link="world"
+    joint_limits_parameters="$(find-pkg-share franka_description)/config/joint_limits.yaml"
+    kinematics_parameters="$(find-pkg-share franka_description)/config/kinematics.yaml"
+    physical_parameters="$(find-pkg-share franka_description)/config/physical_parameters.yaml"
+    visual_parameters="$(find-pkg-share franka_description)/config/visual_parameters.yaml"
+  />
+
+  <!-- Wrist camera link (tiny, non-obtrusive) -->
+  <link name="wrist_camera_link">
+    <inertial>
+      <mass>0.001</mass>
+      <inertia>
+        <ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz>
+        <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+      </inertia>
+    </inertial>
+    <visual name="wrist_camera_visual">
+      <geometry>
+        <box>
+          <size>0.01 0.01 0.02</size>
+        </box>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- Fixed joint from Panda wrist to camera.
+       panda_link8 is the typical end-effector link. -->
+  <joint name="wrist_camera_joint" type="fixed">
+    <parent link="panda_link8"/>
+    <child link="wrist_camera_link"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Gazebo camera sensor on the wrist camera link -->
+  <gazebo reference="wrist_camera_link">
+    <sensor name="wrist_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>true</visualize>
+      <pose>0 0 0 0 0 0</pose>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.01</near>
+          <far>5</far>
+        </clip>
+      </camera>
+
+      <!-- Gazebo ROS camera plugin: publishes /franka/wrist_camera/image_raw -->
+      <plugin name="wrist_camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/franka</namespace>
+          <remapping>image:=wrist_camera/image_raw</remapping>
+        </ros>
+        <frame_name>wrist_camera_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

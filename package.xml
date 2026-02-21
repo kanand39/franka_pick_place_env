@@ -2,18 +2,26 @@
 <package format="3">
   <name>franka_pick_place_env</name>
   <version>0.0.1</version>
-  <description>Franka pick-and-place environment with green box and balls.</description>
+  <description>Franka pick-and-place environment with a wrist-mounted camera and logical action space.</description>
 
   <maintainer email="kanand39@gatech.edu">Keshav Anand</maintainer>
   <license>MIT</license>
 
+  <!-- Build system -->
   <buildtool_depend>ament_python</buildtool_depend>
 
+  <!-- Runtime deps -->
   <depend>rclpy</depend>
   <depend>std_srvs</depend>
   <depend>geometry_msgs</depend>
   <depend>sensor_msgs</depend>
+
   <depend>gazebo_ros</depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+
+  <!-- Official Franka description (URDF) -->
+  <exec_depend>franka_description</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

@@ -11,15 +11,9 @@
       <uri>model://sun</uri>
     </include>
 
-    <!-- Franka arm model (you must have this in Gazebo model path) -->
-    <include>
-      <uri>model://franka_panda</uri>
-      <pose>0 0 0 0 0 0</pose>
-    </include>
-
     <!-- Green goal box (known goal location) -->
     <model name="green_box_goal">
-      <pose>0.7 0.0 0.4 0 0 0</pose> <!-- adjust to match your table -->
+      <pose>0.7 0.0 0.4 0 0 0</pose>
       <static>true</static>
       <link name="box_link">
         <inertial>
@@ -50,7 +44,7 @@
       </link>
     </model>
 
-    <!-- Green balls at a different location (objects to collect) -->
+    <!-- Green balls at another location -->
     <model name="green_ball_1">
       <pose>0.5 0.35 0.45 0 0 0</pose>
       <link name="ball_link">
