@@ -221,16 +221,6 @@ Drop: releasing ball.
 
 ---
 
-# RL Integration
-
-An RL agent can:
-
-* Treat each ROS2 service as a discrete action.
-* Subscribe to wrist camera images for observations.
-* Replace stub logic with motion control or learned policies.
-
----
-
 # Common Issues
 
 ## Gazebo does not open
