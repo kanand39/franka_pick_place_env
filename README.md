@@ -216,16 +216,6 @@ Drop: releasing ball.
 
 ---
 
-# RL Integration
-
-An RL agent can:
-
-* Treat each ROS2 service as a discrete action.
-* Subscribe to wrist camera images for observations.
-* Replace stub logic with motion control or learned policies.
-
----
-
 # Common Issues
 
 ## Gazebo does not open
@@ -243,9 +233,5 @@ ros2 service list
 ```
 
 If missing, re-source workspace.
-
-## Camera topic missing
-
-Ensure wrist camera sensor is added to `franka_panda` model SDF.
 
 ---
